@@ -101,7 +101,7 @@ function camera() {
   // The opening looks at the trench from far enough back to see both walls
   if (!state.diving) return { x: trench.x - (innerWidth > 900 ? view.W / view.scale * .24 : 0), y: vh * .42 };
   // Leave the lower part of the screen to the controls
-  return { x: Math.max(view.W / view.scale / 2, Math.min(w.width - view.W / view.scale / 2, diver.x)), y: Math.max(-130 + vh / 2, diver.y + vh * .09) };
+  return { x: Math.max(view.W / view.scale / 2, Math.min(w.width - view.W / view.scale / 2, diver.x)) - (innerHeight < 520 && innerWidth > innerHeight ? view.W / view.scale * .2 : 0), y: Math.max(-130 + vh / 2, diver.y + vh * .09) };
 }
 function snapCamera() { view.scale = state.diving ? view.near : view.far; const c = camera(); view.cx = c.x; view.cy = c.y; }
 
