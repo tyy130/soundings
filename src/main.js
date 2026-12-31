@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const year = await fetch('data/year.json').then(r => r.json());
 const depths = soundings(year.days);
 const finds = year.finds.map(f => ({ ...f, day: dayIndex(f.date) })).sort((a, b) => a.day - b.day);
-const w = makeWorld(depths, finds);
+const w = makeWorld(depths, finds, year.days);
 const silence = longestSilence(year.days);
 const LAST = depths.length - 1;
 
@@ -17,7 +17,7 @@ const stops = [...w.items, trench].sort((a, b) => a.x - b.x);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = $('sea'), ctx = canvas.getContext('2d');
 const view = { W: 0, H: 0, dpr: 1, scale: 1, cx: 0, cy: 0 };
-const diver = { x: w.dayX(0), y: 60, vx: 0, vy: 0, speed: 0, face: 1, lean: 0, aim: .1 };
+const diver = { x: w.dayX(0), y: 60, vx: 0, vy: 0, speed: 0, face: 1, turn: 1, lean: -.2, aim: .1, phase: .9, power: .5, breath: 0 };
 const state = { t: 0, diving: false, near: null, bubbles: [], silence, still: still.matches };
 const keys = new Set();
 let target = null, tour = null, docked = null, intro = 0, dirty = true, cardId = null;
@@ -122,19 +122,31 @@ function step(dt) {
       const p = toWorld(target.x, target.y), dx = p.x - diver.x, dy = p.y - diver.y, d = Math.hypot(dx, dy);
       if (d > 12) { const m = Math.min(1, d / 160); ax = dx / d * m; ay = dy / d * m; }
     }
-    diver.vx += (ax * 620 - diver.vx) * Math.min(1, dt * 4);
-    diver.vy += (ay * 480 - diver.vy) * Math.min(1, dt * 4);
+    // Water: slow to get going, and a long glide after the last kick
+    const drag = ax || ay ? 2.6 : 1.25;
+    diver.vx += (ax * 620 - diver.vx) * Math.min(1, dt * drag);
+    diver.vy += (ay * 480 - diver.vy) * Math.min(1, dt * drag);
     diver.x = clampX(diver.x + diver.vx * dt);
     diver.y = clampY(diver.x, diver.y + diver.vy * dt);
   }
   const mx = (diver.x - ox) / (dt || 1), my = (diver.y - oy) / (dt || 1);
   diver.speed = Math.hypot(mx, my);
   if (Math.abs(mx) > 12) diver.face = Math.sign(mx);
-  const pitch = diver.speed > 14 ? Math.atan2(my, Math.abs(mx) + 60) : .12;
-  diver.lean += (pitch * .6 - diver.lean) * Math.min(1, dt * 6);
-  diver.aim = diver.face > 0 ? diver.lean + .1 : Math.PI - diver.lean - .1;
+  // Swimming, the body lines up with its path. Hovering, the feet drift down.
+  const effort = Math.min(1, diver.speed / 340);
+  const path = Math.max(-1.15, Math.min(1.15, Math.atan2(my, Math.abs(mx) + 40)));
+  const ease = Math.min(1, dt * 3.4);
+  diver.lean += (path * Math.min(1, effort * 3) - .3 * (1 - Math.min(1, effort * 3)) - diver.lean) * ease;
+  const gliding = !tour && !target && !keys.size && diver.speed > 60;
+  diver.power += ((gliding ? .22 : .42 + effort * .58) - diver.power) * ease;
+  if (!state.still) diver.phase += dt * (gliding ? 1.6 : 2.2 + effort * 7.5);
+  diver.turn = state.still ? diver.face : diver.turn + (diver.face - diver.turn) * Math.min(1, dt * 7);
+  const beam = Math.max(-.7, Math.min(.9, diver.lean + .28));
+  diver.aim = diver.face > 0 ? beam : Math.PI - beam;
   if (!state.still) {
-    if (state.diving && Math.random() < dt * 5) state.bubbles.push({ x: diver.x + diver.face * 20, y: diver.y - 14, r: 1.5 + Math.random() * 4, life: 1.6 });
+    // Bubbles come with each breath out, faster when working hard
+    diver.breath = (diver.breath + dt / (3.4 - effort * 1.4)) % 1;
+    if (state.diving && diver.breath < .3 && Math.random() < dt * 17) state.bubbles.push({ x: diver.x + diver.face * 20, y: diver.y - 14, r: 1.5 + Math.random() * 4, life: 1.6 });
     for (const b of state.bubbles) { b.y -= (50 + b.r * 9) * dt; b.x += Math.sin(b.y / 14) * .5; b.life -= dt * .6; }
     state.bubbles = state.bubbles.filter(b => b.life > 0 && b.y > 4);
   }

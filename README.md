@@ -5,6 +5,7 @@ My 2026 drawn as a seafloor, where depth means silence. Busy weeks rise toward t
 - **Buoys** are projects still afloat.
 - **Wrecks** are projects I left on the bottom.
 - **Bottles** are posts I published on DEV.
+- **Fish** gather where the work was. Each school is one week, and an empty week has none.
 - **The trench** is 15 days in September with nothing recorded.
 
 The Logbook button lists everything on the chart as plain text.

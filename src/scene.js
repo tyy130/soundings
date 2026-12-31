@@ -1,13 +1,15 @@
+import { drawDiver, drawSchool, makeSchools } from './life.js';
+
 export const PX = 26;          // pixels per day
 export const LEFT = 620;       // room for the title before January 1
 const FATHOM = 13;             // pixels per fathom
 const TOP = 34;
-const INK = '#112b3c', PAPER = '#f0e2bb', MAGENTA = '#a81e63', LAMP = '#ffd97a';
+const INK = '#112b3c', PAPER = '#f0e2bb', MAGENTA = '#a81e63';
 // Chart tints, each starting at a contour line.
 const TINTS = [[0, '#c3e1dc'], [10, '#9ccdd0'], [25, '#6bacb9'], [50, '#3a7f98'], [75, '#1d5672'], [90, '#103c55']];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-export function makeWorld(depths, finds) {
+export function makeWorld(depths, finds, days) {
   const n = depths.length;
   const dayX = i => LEFT + i * PX;
   const yAt = f => TOP + f * FATHOM;
@@ -39,7 +41,7 @@ export function makeWorld(depths, finds) {
       // The diver pulls up beside a find, never on top of it
       stop: { x: x - 104, y: Math.min(floorY(x - 104) - 34, lane === 'top' ? 48 : lane === 'mid' ? y + 6 : y - 44) } };
   });
-  return { depths, items, dayX, yAt, floorY, width, shore, fathoms: y => Math.max(0, (y - TOP) / FATHOM) };
+  return { depths, items, schools: makeSchools(days, dayX, floorY), dayX, yAt, floorY, width, shore, fathoms: y => Math.max(0, (y - TOP) / FATHOM) };
 }
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -131,6 +133,8 @@ export function draw(ctx, w, view, diver, state) {
     }
   }
 
+  for (const s of w.schools) if (s.x > x0 - 260 && s.x < x1 + 260) drawSchool(ctx, s, w.floorY, state.diving ? diver : { x: -1e5, y: 0 }, state.t);
+
   // Darkness closes in with depth. The lamp opens it.
   const dark = Math.min(.9, Math.max(0, (w.fathoms(diver.y) - 38) / 58));
   if (dark > .01 && state.diving) {
@@ -152,7 +156,7 @@ export function draw(ctx, w, view, diver, state) {
       ctx.strokeStyle = `rgba(250,242,218,${Math.min(.9, b.life)})`; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.stroke();
     }
-    drawDiver(ctx, diver, state);
+    drawDiver(ctx, diver);
   }
 }
 
@@ -222,31 +226,5 @@ function bottle(ctx, it, state) {
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#b8621b'; ctx.fillRect(28, -4, 6, 8); ctx.strokeRect(28, -4, 6, 8);
   ctx.fillStyle = PAPER; ctx.fillRect(-18, -5, 24, 10); ctx.lineWidth = 1; ctx.strokeRect(-18, -5, 24, 10);
-  ctx.restore();
-}
-
-function drawDiver(ctx, d, state) {
-  const kick = state.still ? .3 : Math.sin(state.t * 7) * Math.min(1, .25 + d.speed / 260);
-  ctx.save(); ctx.translate(d.x, d.y);
-  // Lamp beam
-  const g = ctx.createRadialGradient(d.face * 22, -6, 2, d.face * 22, -6, 210);
-  g.addColorStop(0, 'rgba(255,217,122,.42)'); g.addColorStop(1, 'rgba(255,217,122,0)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(d.face * 16, -8);
-  const a = d.aim; ctx.arc(d.face * 16, -8, 210, a - .42, a + .42); ctx.closePath(); ctx.fill();
-  ctx.scale(d.face, 1); ctx.rotate(d.lean);
-  ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.lineJoin = ctx.lineCap = 'round';
-  for (const [o, k] of [[-4, kick], [4, -kick]]) { // legs and fins
-    ctx.strokeStyle = INK; ctx.lineWidth = 9; line(ctx, -14, o * .6, -30, o + k * 7);
-    ctx.strokeStyle = '#e8b64c'; ctx.lineWidth = 6; line(ctx, -14, o * .6, -30, o + k * 7);
-    ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(-30, o + k * 7 - 3); ctx.lineTo(-46, o + k * 13 - 5); ctx.lineTo(-46, o + k * 13 + 5); ctx.lineTo(-30, o + k * 7 + 3); ctx.fill();
-  }
-  ctx.strokeStyle = INK; ctx.lineWidth = 2;
-  ctx.fillStyle = '#5c6d74'; ctx.beginPath(); ctx.roundRect(-13, -17, 20, 9, 4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e8b64c'; ctx.beginPath(); ctx.roundRect(-17, -9, 28, 18, 8); ctx.fill(); ctx.stroke();
-  ctx.lineWidth = 8; line(ctx, 4, 3, 17, 10); ctx.strokeStyle = '#e8b64c'; ctx.lineWidth = 5; line(ctx, 4, 3, 17, 10);
-  ctx.strokeStyle = INK; ctx.lineWidth = 2;
-  ctx.fillStyle = '#b8621b'; ctx.beginPath(); ctx.arc(17, -5, 13, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#bfe0dd'; ctx.beginPath(); ctx.arc(21, -5, 6.5, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = LAMP; ctx.beginPath(); ctx.arc(17, -19, 4, 0, 7); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
