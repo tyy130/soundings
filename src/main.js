@@ -1,5 +1,5 @@
 import { soundings, dayIndex, dateOf, longestSilence } from './depth.js';
-import { makeWorld, draw, PX, LEFT } from './scene.js';
+import { makeWorld, draw, drawIcon, PX, LEFT } from './scene.js';
 
 const $ = id => document.getElementById(id);
 const year = await fetch('data/year.json').then(r => r.json());
@@ -37,8 +37,8 @@ function resize() {
 
 function status(f) {
   if (f.kind === 'trench') return `${fmt(dateOf(silence.start))} to ${fmt(dateOf(silence.start + silence.length - 1))}`;
-  if (f.kind === 'post') return `DEV post, ${fmt(f.date)}`;
-  return `Started ${fmt(f.date)}, ${plural(f.commits, 'commit')}. ${f.afloat ? 'Still afloat' : `Last touched ${fmt(f.last)}`}`;
+  if (f.kind === 'post') return `Bottle. A post I published ${fmt(f.date)}`;
+  return `${f.afloat ? 'Buoy' : 'Wreck'}. Started ${fmt(f.date)}, ${f.afloat ? 'still afloat' : `last touched ${fmt(f.last)}`}, ${plural(f.commits, 'commit')}`;
 }
 function links(f) {
   const out = [];
@@ -68,6 +68,27 @@ function showCard(f) {
   card.replaceChildren(...kids);
 }
 
+// Things explain themselves the first time you meet them, and only then.
+const said = new Set();
+let sayUntil = 0;
+function say(id, text, seconds = 6) {
+  if (said.has(id)) return;
+  said.add(id);
+  $('hint').textContent = text; $('hint').hidden = false;
+  sayUntil = performance.now() + seconds * 1000;
+}
+function narrate(depth) {
+  const now = performance.now();
+  if (!$('hint').hidden) { if (now > sayUntil) $('hint').hidden = true; else return; }
+  if (cardId || intro > 0) return;
+  if (diver.x < w.dayX(24) && diver.speed > 40) say('depth', 'It's deep here because January started quiet. The more I worked, the shallower it gets.', 7);
+  if (said.has('fish') && said.has('dark')) return;
+  if (!$('hint').hidden) return;
+  const school = w.schools.find(s => Math.hypot(s.x - diver.x, s.y - diver.y) < 330);
+  if (school) return say('fish', 'Each school of fish is one week of my work. Busier week, more fish.');
+  if (depth > 68) say('dark', 'Hardly any fish down here. This is what a quiet stretch looks like.');
+}
+
 function start() {
   if (state.diving) return;
   state.diving = true;
@@ -75,9 +96,7 @@ function start() {
   if (still.matches) snapCamera();
   $('title').hidden = true; $('readout').hidden = false;
   const touch = matchMedia('(pointer: coarse)').matches;
-  $('hint').textContent = touch ? 'Hold a finger where you want to swim. The arrows below jump between finds.' : 'Hold the mouse where you want to swim, scroll, or use the arrow keys.';
-  $('hint').hidden = false;
-  setTimeout(() => { $('hint').hidden = true; }, 9000);
+  say('controls', touch ? 'Hold a finger where you want to swim. The arrows below jump between finds.' : 'Hold the mouse where you want to swim, scroll, or use the arrow keys.', 6);
   dirty = true;
 }
 function go(s) {
@@ -177,11 +196,12 @@ function readouts() {
   if (day !== shownDay) {
     shownDay = day;
     $('r-date').textContent = fmt(dateOf(day), { month: innerWidth < 640 ? 'short' : 'long', day: 'numeric' });
-    $('r-count').textContent = plural(year.days[day], 'contribution');
+    $('r-count').textContent = `${plural(year.days[day], 'contribution')} that day`;
     if (document.activeElement !== $('scrub') || +$('scrub').value !== day) $('scrub').value = day;
     $('scrub').setAttribute('aria-valuetext', `${fmt(dateOf(day))}, seafloor at ${Math.round(depths[day])} fathoms, ${plural(year.days[day], 'contribution')}`);
   }
-  if (depth !== shownDepth) { shownDepth = depth; $('r-depth').textContent = plural(depth, 'fathom'); }
+  if (depth !== shownDepth) { shownDepth = depth; $('r-depth').textContent = `${plural(depth, 'fathom')} down`; }
+  narrate(depth);
 }
 
 function toWorld(x, y) { return { x: view.cx + (x - view.W / 2) / view.scale, y: view.cy + (y - view.H / 2) / view.scale }; }
@@ -265,6 +285,7 @@ still.addEventListener('change', () => { state.still = still.matches; dirty = tr
   $('log').addEventListener('click', e => { if (e.target === $('log')) $('log').close(); });
 }
 
+document.querySelectorAll('.key canvas').forEach(drawIcon);
 resize(); snapCamera();
 await document.fonts.ready;
 await Promise.allSettled([document.fonts.load('italic 20px Caslon'), document.fonts.load('700 17px Franklin')]);

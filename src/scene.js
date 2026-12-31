@@ -1,4 +1,4 @@
-import { drawDiver, drawSchool, makeSchools } from './life.js';
+import { drawDiver, drawSchool, fish, makeSchools } from './life.js';
 
 export const PX = 26;          // pixels per day
 export const LEFT = 620;       // room for the title before January 1
@@ -227,4 +227,17 @@ function bottle(ctx, it, state) {
   ctx.fillStyle = '#b8621b'; ctx.fillRect(28, -4, 6, 8); ctx.strokeRect(28, -4, 6, 8);
   ctx.fillStyle = PAPER; ctx.fillRect(-18, -5, 24, 10); ctx.lineWidth = 1; ctx.strokeRect(-18, -5, 24, 10);
   ctx.restore();
+}
+
+// The key on the opening card uses the same drawings as the chart
+export function drawIcon(canvas) {
+  const W = 52, H = 46, r = 2, ctx = canvas.getContext('2d'), still = { t: 0, still: true };
+  canvas.width = W * r; canvas.height = H * r; ctx.scale(r, r);
+  const flat = { floorY: () => 0 };
+  ({
+    fish() { fish(ctx, 20, 13, 1, .6, 0, .3); fish(ctx, 36, 24, 1, .6, 0, -.3); fish(ctx, 19, 35, 1, .6, 0, .5); },
+    buoy() { ctx.translate(26, 39); ctx.scale(.46, .46); buoy(ctx, flat, { x: 0 }, still); },
+    wreck() { ctx.translate(27, 32); ctx.scale(.32, .32); wreck(ctx, { x: 0, y: 0, commits: 6, slope: 0 }, still); },
+    bottle() { ctx.translate(26, 24); ctx.scale(.8, .8); bottle(ctx, { x: 0, y: 0 }, still); }
+  })[canvas.dataset.icon]();
 }

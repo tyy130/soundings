@@ -38,7 +38,7 @@ export function drawSchool(ctx, s, floorY, diver, t) {
   }
 }
 
-function fish(ctx, x, y, dir, size, kind, wag) {
+export function fish(ctx, x, y, dir, size, kind, wag) {
   const [coat, trim] = COATS[kind];
   ctx.save(); ctx.translate(x, y); ctx.scale(dir * size, size); ctx.rotate(wag * .05);
   ctx.lineWidth = 1.6; ctx.strokeStyle = INK; ctx.lineJoin = 'round';
