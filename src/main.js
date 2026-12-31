@@ -81,7 +81,7 @@ function narrate(depth) {
   const now = performance.now();
   if (!$('hint').hidden) { if (now > sayUntil) $('hint').hidden = true; else return; }
   if (cardId || intro > 0) return;
-  if (diver.x < w.dayX(24) && diver.speed > 40) say('depth', 'It's deep here because January started quiet. The more I worked, the shallower it gets.', 7);
+  if (diver.x < w.dayX(24) && diver.speed > 40) say('depth', 'It\'s deep here because January started quiet. The more I worked, the shallower it gets.', 7);
   if (said.has('fish') && said.has('dark')) return;
   if (!$('hint').hidden) return;
   const school = w.schools.find(s => Math.hypot(s.x - diver.x, s.y - diver.y) < 330);

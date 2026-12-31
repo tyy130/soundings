@@ -39,3 +39,11 @@ test('the published data holds only the fields we mean to publish', () => {
   for (const f of year.finds) for (const k of Object.keys(f)) assert.ok(ok.has(k), `${f.id}.${k}`);
   assert.ok(year.days.every(Number.isInteger));
 });
+test('every script parses', async () => {
+  const { readdirSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const src = new URL('../src/', import.meta.url);
+  for (const f of readdirSync(src).filter(f => f.endsWith('.js'))) {
+    execFileSync(process.execPath, ['--check', new URL(f, src).pathname]);
+  }
+});
