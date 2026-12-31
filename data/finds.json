@@ -1,0 +1,27 @@
+{
+  "about": "Hand-picked. Only public repositories and published posts belong here. survey.mjs refuses anything private.",
+  "finds": [
+    {"id":"flux","kind":"project","title":"Flux","repo":"flux","line":"A desktop assistant for Linux. Press Ctrl+Space, talk or type, and it acts and gets out of the way."},
+    {"id":"agla-core","kind":"project","title":"AGLA-Core","repo":"agla-core","line":"Retrieval with a graph underneath, for questions that need more than one hop to answer."},
+    {"id":"axle","kind":"project","title":"Axle","repo":"axle","line":"One dashboard for everything I run: service cards, health checks and a command bar. Every commit in it is from the same day."},
+    {"id":"nodewave","kind":"project","title":"Nodewave","repo":"nodewave","line":"A VS Code extension and command line tool to build, deploy and upgrade Node and Next.js projects."},
+    {"id":"notion-cortex","kind":"project","title":"Notion Cortex","repo":"notion-cortex","line":"Research agents that use Notion as their operating system, and stop to wait for a human to approve. Built for a DEV challenge."},
+    {"id":"post-cortex","kind":"post","title":"Where Notion is the operating system","date":"2026-03-31","url":"https://dev.to/tyy130/notion-cortex-a-multi-agent-ai-research-system-where-notion-is-the-operating-system-3i58","line":"The write-up for Notion Cortex, and my first DEV post of the year."},
+    {"id":"neuroguard-ai","kind":"project","title":"NeuroGuard","repo":"neuroguard-ai","live":"https://neuroguard-psi.vercel.app","line":"Reviews code for security holes and shows the model's full reasoning while it writes the fix."},
+    {"id":"post-neuroguard","kind":"post","title":"Glass-box thinking","date":"2026-05-13","url":"https://dev.to/tyy130/neuroguard-ai-native-code-security-using-gemma-4s-glass-box-thinking-mode-1hgh","line":"The case for reading a model's reasoning before you trust its output."},
+    {"id":"next-erp","kind":"project","title":"NextERP","repo":"next-erp","live":"https://next-erp-six.vercel.app","line":"HR, CRM and accounting for small companies, in one open-source app."},
+    {"id":"dictate","kind":"project","title":"Dictate","repo":"dictate","line":"Hold to record, release to type. Voice to text for Linux that never leaves the machine."},
+    {"id":"gdrive-tray","kind":"project","title":"GDrive Tray","repo":"gdrive-tray","line":"A tray icon that is in color when Google Drive is mounted and grey when it isn't."},
+    {"id":"xfa-rescue","kind":"project","title":"XFA Rescue","repo":"xfa-rescue","line":"Opens the PDFs that only ever say \"Please wait...\" on Linux. Seven commits, one day."},
+    {"id":"linux-computer-use","kind":"project","title":"Linux Computer Use","repo":"linux-computer-use","line":"Lets an AI agent see a Linux desktop, click on it and type."},
+    {"id":"browser-bridge","kind":"project","title":"Browser Bridge","repo":"browser-bridge","line":"Lets any agent see and use the browser you already have open. Started the same day as the desktop version."},
+    {"id":"port-authority","kind":"project","title":"Port Authority","repo":"port-authority","live":"https://pypi.org/project/portauth/","line":"Hands out network ports on request, so two projects never fight over 3000."},
+    {"id":"blackwire","kind":"project","title":"Blackwire","repo":"blackwire","line":"Makes a local AI model prove it can act before you let it."},
+    {"id":"weirdage","kind":"project","title":"WeirdAge","repo":"weirdage","live":"https://tyy130.github.io/weirdage/","line":"Stop counting birthdays. Count days. The only public project I started in September."},
+    {"id":"safe-to-upgrade","kind":"project","title":"Safe to Upgrade?","repo":"safe-to-upgrade","live":"https://safe-to-upgrade-demo.onrender.com/","line":"Checks whether an upgrade removes anything your code uses. When it doesn't know, it says UNKNOWN."},
+    {"id":"post-upgrade","kind":"post","title":"Know before you bump","date":"2026-10-21","url":"https://dev.to/tyy130/safe-to-upgrade-know-before-you-bump-per-dependency-upgrade-verdicts-with-fileline-evidence-56e3","line":"The model proposes. The code disposes."},
+    {"id":"the-house","kind":"project","title":"The House","repo":"the-house","line":"A haunted house in text. A small open model writes every room as you walk into it."},
+    {"id":"mailroom","kind":"project","title":"Mailroom","repo":"mailroom-public","line":"Lets AI agents read, sort and answer email without ever seeing the passwords."},
+    {"id":"post-teardown","kind":"post","title":"39k tokens on one homepage","date":"2026-12-28","url":"https://dev.to/tyy130/my-website-teardown-agent-burned-39k-tokens-on-one-homepage-sentry-agent-tracing-showed-me-why-205f","line":"My website review agent was expensive. Tracing showed me why."}
+  ]
+}

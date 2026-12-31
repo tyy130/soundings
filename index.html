@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soundings 2026</title>
+<meta name="description" content="One developer's 2026 drawn as a seafloor, where depth means silence.">
+<meta name="theme-color" content="#f0e2bb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b8621b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23bfe0dd' stroke='%23112b3c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/caslon-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <p class="readout" id="readout" hidden>
+    <span id="r-date"></span>
+    <span id="r-depth"></span>
+    <span id="r-count"></span>
+  </p>
+  <button type="button" id="open-log" class="btn">Logbook</button>
+</header>
+
+<main>
+  <section class="title" id="title">
+    <h1>Soundings 2026</h1>
+    <p>This is my year as a seafloor. Depth is silence: busy weeks rise toward the surface, quiet ones sink. The deepest water is where the record goes silent.</p>
+    <p class="small">Lit buoys are projects still afloat. Wrecks are the ones I left on the bottom.</p>
+    <button type="button" id="dive" class="btn primary">Start the dive</button>
+  </section>
+
+  <article class="card" id="card" aria-live="polite" hidden></article>
+
+  <nav class="dock" aria-label="Move through the year">
+    <button type="button" id="prev" class="btn" aria-label="Previous find">&#8592;</button>
+    <div class="profile">
+      <svg id="profile" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input type="range" id="scrub" min="0" max="364" value="0" aria-label="Day of the year">
+    </div>
+    <button type="button" id="next" class="btn" aria-label="Next find">&#8594;</button>
+  </nav>
+  <p class="hint" id="hint" hidden></p>
+</main>
+
+<dialog id="log" aria-labelledby="log-h">
+  <div class="log-in">
+    <div class="log-top">
+      <h2 id="log-h">Logbook</h2>
+      <button type="button" id="close-log" class="btn">Close</button>
+    </div>
+    <p id="log-sum"></p>
+    <ol id="log-list"></ol>
+    <h3>Month by month</h3>
+    <table><thead><tr><th scope="col">Month</th><th scope="col">Contributions</th><th scope="col">Active days</th></tr></thead><tbody id="log-months"></tbody></table>
+    <h3>How to read the depth</h3>
+    <p>Each day is averaged with the week on either side, then put on a log scale. The busiest stretch of the year sits at 4 fathoms and two empty weeks sit at 100. The numbers are my GitHub contributions, private work included, as one total per day. Backing up old work counts too, so October 11 and the end of November look busier than they felt to write.</p>
+    <p>"Afloat" means the project had a live page or package that answered when I ran the survey, or a commit in December. Everything else is on the bottom.</p>
+    <p id="log-survey"></p>
+  </div>
+</dialog>
+<noscript><p class="noscript">This chart is drawn with JavaScript. The same year is in data/year.json.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

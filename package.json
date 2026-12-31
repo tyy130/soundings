@@ -1,0 +1,13 @@
+{
+  "name": "soundings-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "My 2026 drawn as a seafloor, where depth means silence.",
+  "scripts": {
+    "start": "python3 -m http.server 4326",
+    "test": "node --test",
+    "survey": "node scripts/survey.mjs"
+  },
+  "license": "MIT"
+}

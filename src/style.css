@@ -1,0 +1,79 @@
+@font-face{font-family:Caslon;src:url(../fonts/caslon-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Franklin;src:url(../fonts/franklin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Franklin;src:url(../fonts/franklin-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* The palette of a printed nautical chart: buff land, stepped blues, magenta for anything a sailor must notice. */
+:root{--paper:#f0e2bb;--paper-lit:#faf2da;--ink:#112b3c;--ink-soft:#3d5564;--magenta:#a81e63;--copper:#b8621b;--gap:clamp(12px,2vw,24px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 16px/1.5 Franklin,system-ui,sans-serif}
+h1,h2,h3{font-family:Caslon,Georgia,serif;font-style:italic;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+#sea{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.btn{font:700 15px/1 Franklin,system-ui,sans-serif;color:var(--ink);background:var(--paper-lit);border:1.5px solid var(--ink);border-radius:3px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--magenta);border-color:var(--magenta);color:#fff;padding:0 22px;font-size:17px;min-height:50px}
+.btn.primary:hover{background:#8d1551}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;box-shadow:0 0 0 3px var(--paper-lit)}
+.bar{position:fixed;inset:max(var(--gap),env(safe-area-inset-top)) var(--gap) auto;display:flex;justify-content:flex-end;gap:12px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.readout{margin-right:auto;display:flex;align-items:center;gap:18px;background:var(--paper-lit);border:1.5px solid var(--ink);border-radius:3px;padding:0 16px;min-height:44px;font-variant-numeric:tabular-nums;font-size:15px}
+.readout #r-date{font:italic 400 20px/1 Caslon,Georgia,serif;min-width:5.6em}
+.readout #r-depth{font-weight:700;min-width:6.4em}
+.readout #r-count{min-width:8.6em}
+.title{position:fixed;left:clamp(16px,7vw,110px);top:50%;transform:translateY(-54%);width:min(470px,calc(100vw - 32px));background:var(--paper-lit);border:1.5px solid var(--ink);outline:1.5px solid var(--ink);outline-offset:4px;padding:clamp(22px,4vw,38px)}
+.title h1{font-size:clamp(38px,6.4vw,60px);margin-bottom:16px;letter-spacing:-.01em}
+.title p{font-size:18px;margin-bottom:12px;text-wrap:pretty}
+.title .small{font-size:16px;color:var(--ink-soft);margin-bottom:24px}
+.card{position:fixed;left:var(--gap);bottom:calc(var(--gap) + 92px);width:min(390px,calc(100vw - 2*var(--gap)));background:var(--paper-lit);border:1.5px solid var(--ink);padding:18px 20px 20px;border-radius:3px}
+.card h2{font-size:29px;margin-bottom:6px}
+.card .meta{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+.card .meta b{color:var(--magenta)}
+.card .note{margin-top:10px;font:italic 400 18px/1.4 Caslon,Georgia,serif}
+.card .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+a{color:var(--magenta);font-weight:700;text-underline-offset:3px}
+.card a{display:inline-block;padding:4px 0}
+.dock{position:fixed;inset:auto var(--gap) max(var(--gap),env(safe-area-inset-bottom));display:flex;gap:10px;align-items:stretch}
+.dock .btn{font-size:22px;min-width:54px}
+.profile{position:relative;flex:1;min-width:0;height:72px;background:var(--paper-lit);border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
+.profile:focus-within{outline:3px solid var(--magenta);outline-offset:3px}
+.profile svg{position:absolute;inset:0;width:100%;height:100%}
+.profile input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;outline:none;box-shadow:none}
+.profile input::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:72px;background:var(--magenta);border:0;border-radius:0}
+.profile input::-moz-range-thumb{width:3px;height:72px;background:var(--magenta);border:0;border-radius:0}
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--gap) + 92px);background:var(--ink);color:var(--paper-lit);padding:10px 16px;border-radius:3px;font-size:15px;text-align:center;max-width:calc(100vw - 2*var(--gap));pointer-events:none}
+dialog{border:1.5px solid var(--ink);border-radius:3px;background:var(--paper-lit);color:var(--ink);padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+dialog::backdrop{background:rgb(10 30 44/.72)}
+.log-in{padding:clamp(18px,4vw,36px)}
+.log-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.log-top h2{font-size:40px}
+.log-in h3{font-size:25px;margin:32px 0 8px}
+.log-in p{max-width:64ch;margin-bottom:12px}
+#log-list{list-style:none;padding:0;margin:20px 0 0}
+#log-list li{display:grid;grid-template-columns:4.6em 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid #cdbf97}
+#log-list time{font:italic 400 18px/1.5 Caslon,Georgia,serif}
+#log-list .where{font-size:14px;color:var(--ink-soft)}
+#log-list .links{display:flex;flex-wrap:wrap;gap:4px 16px}
+#log-list a{padding:4px 0}
+table{border-collapse:collapse;width:100%;max-width:440px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 0;border-bottom:1px solid #cdbf97}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:400}
+.noscript{position:fixed;inset:auto 0 0;padding:20px;background:var(--paper-lit)}
+@media (max-width:640px){
+  .title{left:20px;right:20px;width:auto}
+  .readout{gap:12px;padding:0 12px;font-size:14px}
+  .readout #r-date{font-size:17px;min-width:4.4em}
+  .readout #r-depth{min-width:5.4em}
+  .readout #r-count{display:none}
+  .title p{font-size:17px}
+  .card{padding:14px 16px}
+  .card h2{font-size:25px}
+  .dock .btn{min-width:46px;padding:0 8px}
+}
+@media (max-height:520px){
+  .card{max-height:calc(100dvh - 190px);overflow:auto}
+  .title{padding:16px 22px;width:min(640px,calc(100vw - 32px))}
+  .title h1{font-size:32px;margin-bottom:6px}
+  .title p,.title .small{font-size:15px;margin-bottom:8px}
+}

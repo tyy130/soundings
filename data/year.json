@@ -1,0 +1,265 @@
+{
+ "surveyed": "2026-12-30",
+ "complete": false,
+ "days": [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 10, 0, 0, 0, 8, 0, 0, 0, 0, 3, 7, 0, 2, 30, 23, 7, 5, 31, 35, 1, 3, 0, 8, 15, 13, 18, 6, 28, 29, 2, 18, 12, 60, 0, 0, 0, 5, 11, 1, 0, 0, 23, 0, 8, 0, 2, 19, 2, 0, 0, 0, 1, 5, 2, 2, 10, 5, 1, 1, 0, 6, 3, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 11, 4, 0, 9, 0, 2, 10, 1, 0, 4, 0, 3, 0, 0, 0, 3, 2, 20, 0, 0, 0, 0, 1, 3, 13, 3, 0, 0, 0, 0, 7, 0, 0, 0, 3, 3, 4, 0, 2, 9, 11, 0, 0, 1, 12, 2, 7, 7, 0, 1, 1, 2, 0, 1, 0, 0, 18, 0, 7, 3, 0, 15, 14, 0, 0, 12, 11, 0, 16, 7, 8, 13, 2, 0, 17, 4, 4, 8, 2, 8, 0, 11, 0, 1, 1, 2, 1, 5, 0, 0, 2, 2, 1, 0, 4, 0, 0, 0, 1, 12, 16, 7, 0, 2, 3, 0, 5, 0, 25, 0, 3, 28, 1, 2, 1, 5, 5, 15, 16, 0, 5, 0, 2, 23, 1, 7, 17, 8, 3, 2, 4, 19, 0, 4, 0, 2, 25, 2, 0, 2, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 6, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 5, 0, 0, 22, 0, 0, 0, 0, 0, 0, 7, 0, 23, 2, 32, 29, 2, 0, 21, 0, 23, 16, 0, 5, 9, 0, 0, 1, 0, 0, 0, 5, 0, 0, 51, 0, 5, 3, 6, 32, 8, 18, 50, 78, 32, 5, 6, 25, 33, 20, 1, 2, 4, 9, 5, 35, 54, 32, 64, 45, 0, 2, 5, 15, 4, 31
+ ],
+ "finds": [
+  {
+   "id": "flux",
+   "kind": "project",
+   "title": "Flux",
+   "repo": "flux",
+   "line": "A desktop assistant for Linux. Press Ctrl+Space, talk or type, and it acts and gets out of the way.",
+   "url": "https://github.com/tyy130/flux",
+   "date": "2026-01-27",
+   "last": "2026-08-13",
+   "commits": 7,
+   "afloat": false
+  },
+  {
+   "id": "agla-core",
+   "kind": "project",
+   "title": "AGLA-Core",
+   "repo": "agla-core",
+   "line": "Retrieval with a graph underneath, for questions that need more than one hop to answer.",
+   "url": "https://github.com/tyy130/agla-core",
+   "date": "2026-02-05",
+   "last": "2026-04-03",
+   "commits": 7,
+   "afloat": false
+  },
+  {
+   "id": "axle",
+   "kind": "project",
+   "title": "Axle",
+   "repo": "axle",
+   "line": "One dashboard for everything I run: service cards, health checks and a command bar. Every commit in it is from the same day.",
+   "url": "https://github.com/tyy130/axle",
+   "date": "2026-02-23",
+   "last": "2026-02-23",
+   "commits": 3,
+   "afloat": false
+  },
+  {
+   "id": "nodewave",
+   "kind": "project",
+   "title": "Nodewave",
+   "repo": "nodewave",
+   "line": "A VS Code extension and command line tool to build, deploy and upgrade Node and Next.js projects.",
+   "url": "https://github.com/tyy130/nodewave",
+   "date": "2026-03-04",
+   "last": "2026-05-25",
+   "commits": 6,
+   "afloat": false
+  },
+  {
+   "id": "notion-cortex",
+   "kind": "project",
+   "title": "Notion Cortex",
+   "repo": "notion-cortex",
+   "line": "Research agents that use Notion as their operating system, and stop to wait for a human to approve. Built for a DEV challenge.",
+   "url": "https://github.com/tyy130/notion-cortex",
+   "date": "2026-03-19",
+   "last": "2026-08-13",
+   "commits": 11,
+   "afloat": false
+  },
+  {
+   "id": "post-cortex",
+   "kind": "post",
+   "title": "Where Notion is the operating system",
+   "date": "2026-03-31",
+   "url": "https://dev.to/tyy130/notion-cortex-a-multi-agent-ai-research-system-where-notion-is-the-operating-system-3i58",
+   "line": "The write-up for Notion Cortex, and my first DEV post of the year."
+  },
+  {
+   "id": "neuroguard-ai",
+   "kind": "project",
+   "title": "NeuroGuard",
+   "repo": "neuroguard-ai",
+   "live": "https://neuroguard-psi.vercel.app",
+   "line": "Reviews code for security holes and shows the model's full reasoning while it writes the fix.",
+   "url": "https://github.com/tyy130/neuroguard-ai",
+   "date": "2026-05-12",
+   "last": "2026-08-13",
+   "commits": 13,
+   "afloat": true
+  },
+  {
+   "id": "post-neuroguard",
+   "kind": "post",
+   "title": "Glass-box thinking",
+   "date": "2026-05-13",
+   "url": "https://dev.to/tyy130/neuroguard-ai-native-code-security-using-gemma-4s-glass-box-thinking-mode-1hgh",
+   "line": "The case for reading a model's reasoning before you trust its output."
+  },
+  {
+   "id": "next-erp",
+   "kind": "project",
+   "title": "NextERP",
+   "repo": "next-erp",
+   "live": "https://next-erp-six.vercel.app",
+   "line": "HR, CRM and accounting for small companies, in one open-source app.",
+   "url": "https://github.com/tyy130/next-erp",
+   "date": "2026-05-30",
+   "last": "2026-06-20",
+   "commits": 18,
+   "afloat": true
+  },
+  {
+   "id": "dictate",
+   "kind": "project",
+   "title": "Dictate",
+   "repo": "dictate",
+   "line": "Hold to record, release to type. Voice to text for Linux that never leaves the machine.",
+   "url": "https://github.com/tyy130/dictate",
+   "date": "2026-06-02",
+   "last": "2026-12-11",
+   "commits": 4,
+   "afloat": true
+  },
+  {
+   "id": "gdrive-tray",
+   "kind": "project",
+   "title": "GDrive Tray",
+   "repo": "gdrive-tray",
+   "line": "A tray icon that is in color when Google Drive is mounted and grey when it isn't.",
+   "url": "https://github.com/tyy130/gdrive-tray",
+   "date": "2026-06-02",
+   "last": "2026-06-02",
+   "commits": 4,
+   "afloat": false
+  },
+  {
+   "id": "xfa-rescue",
+   "kind": "project",
+   "title": "XFA Rescue",
+   "repo": "xfa-rescue",
+   "line": "Opens the PDFs that only ever say \"Please wait...\" on Linux. Seven commits, one day.",
+   "url": "https://github.com/tyy130/xfa-rescue",
+   "date": "2026-06-04",
+   "last": "2026-06-04",
+   "commits": 7,
+   "afloat": false
+  },
+  {
+   "id": "linux-computer-use",
+   "kind": "project",
+   "title": "Linux Computer Use",
+   "repo": "linux-computer-use",
+   "line": "Lets an AI agent see a Linux desktop, click on it and type.",
+   "url": "https://github.com/tyy130/linux-computer-use",
+   "date": "2026-06-18",
+   "last": "2026-06-18",
+   "commits": 7,
+   "afloat": false
+  },
+  {
+   "id": "browser-bridge",
+   "kind": "project",
+   "title": "Browser Bridge",
+   "repo": "browser-bridge",
+   "line": "Lets any agent see and use the browser you already have open. Started the same day as the desktop version.",
+   "url": "https://github.com/tyy130/browser-bridge",
+   "date": "2026-06-18",
+   "last": "2026-07-24",
+   "commits": 5,
+   "afloat": false
+  },
+  {
+   "id": "port-authority",
+   "kind": "project",
+   "title": "Port Authority",
+   "repo": "port-authority",
+   "live": "https://pypi.org/project/portauth/",
+   "line": "Hands out network ports on request, so two projects never fight over 3000.",
+   "url": "https://github.com/tyy130/port-authority",
+   "date": "2026-08-01",
+   "last": "2026-08-14",
+   "commits": 11,
+   "afloat": true
+  },
+  {
+   "id": "blackwire",
+   "kind": "project",
+   "title": "Blackwire",
+   "repo": "blackwire",
+   "line": "Makes a local AI model prove it can act before you let it.",
+   "url": "https://github.com/tyy130/blackwire",
+   "date": "2026-08-12",
+   "last": "2026-08-12",
+   "commits": 2,
+   "afloat": false
+  },
+  {
+   "id": "weirdage",
+   "kind": "project",
+   "title": "WeirdAge",
+   "repo": "weirdage",
+   "live": "https://tyy130.github.io/weirdage/",
+   "line": "Stop counting birthdays. Count days. The only public project I started in September.",
+   "url": "https://github.com/tyy130/weirdage",
+   "date": "2026-09-29",
+   "last": "2026-09-29",
+   "commits": 5,
+   "afloat": true
+  },
+  {
+   "id": "safe-to-upgrade",
+   "kind": "project",
+   "title": "Safe to Upgrade?",
+   "repo": "safe-to-upgrade",
+   "live": "https://safe-to-upgrade-demo.onrender.com/",
+   "line": "Checks whether an upgrade removes anything your code uses. When it doesn't know, it says UNKNOWN.",
+   "url": "https://github.com/tyy130/safe-to-upgrade",
+   "date": "2026-10-21",
+   "last": "2026-10-21",
+   "commits": 12,
+   "afloat": true
+  },
+  {
+   "id": "post-upgrade",
+   "kind": "post",
+   "title": "Know before you bump",
+   "date": "2026-10-21",
+   "url": "https://dev.to/tyy130/safe-to-upgrade-know-before-you-bump-per-dependency-upgrade-verdicts-with-fileline-evidence-56e3",
+   "line": "The model proposes. The code disposes."
+  },
+  {
+   "id": "the-house",
+   "kind": "project",
+   "title": "The House",
+   "repo": "the-house",
+   "line": "A haunted house in text. A small open model writes every room as you walk into it.",
+   "url": "https://github.com/tyy130/the-house",
+   "date": "2026-10-29",
+   "last": "2026-10-29",
+   "commits": 3,
+   "afloat": false
+  },
+  {
+   "id": "mailroom",
+   "kind": "project",
+   "title": "Mailroom",
+   "repo": "mailroom-public",
+   "line": "Lets AI agents read, sort and answer email without ever seeing the passwords.",
+   "url": "https://github.com/tyy130/mailroom-public",
+   "date": "2026-12-06",
+   "last": "2026-12-20",
+   "commits": 3,
+   "afloat": true
+  },
+  {
+   "id": "post-teardown",
+   "kind": "post",
+   "title": "39k tokens on one homepage",
+   "date": "2026-12-28",
+   "url": "https://dev.to/tyy130/my-website-teardown-agent-burned-39k-tokens-on-one-homepage-sentry-agent-tracing-showed-me-why-205f",
+   "line": "My website review agent was expensive. Tracing showed me why."
+  }
+ ],
+ "notes": {
+  "trench": null,
+  "december": null
+ }
+}
